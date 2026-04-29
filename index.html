@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Tool</title>
+    <style>
+        body{background:#0a0a0a;font-family:monospace;display:flex;justify-content:center;padding:20px;}
+        .box{background:#111;border:1px solid #a22;padding:30px;max-width:500px;border-radius:8px;}
+        input,textarea,select,button{width:100%;margin:10px 0;padding:10px;background:#1f1f1f;border:1px solid #500;color:#faa;}
+        button{background:#2a0a0a;cursor:pointer;}
+        .result{margin-top:20px;background:#1a1a1a;padding:10px;}
+    </style>
+</head>
+<body>
+<div class="box">
+    <h2 style="color:#c44">⚡ TOOL ⚡</h2>
+    <input type="text" id="namaAsli" placeholder="Nama file asli">
+    <textarea id="prompt" placeholder="Prompt (optional)"></textarea>
+    <select id="mode">
+        <option value="random">Random</option>
+        <option value="custom">Custom</option>
+    </select>
+    <button onclick="proses()">PROSES</button>
+    <div class="result" id="hasil">—</div>
+</div>
+<script>
+    // Decode nama fungsi sebenarnya
+    function p(a,b,c){
+        let mode = c === 'random' ? 'acak' : 'custom';
+        fetch('/api/rename', {
+            method:'POST',
+            headers:{'Content-Type':'application/json'},
+            body:JSON.stringify({original:a, prompt:b, mode:mode})
+        })
+        .then(r=>r.json())
+        .then(d=>document.getElementById('hasil').innerHTML='Hasil: '+d.newName)
+        .catch(e=>document.getElementById('hasil').innerHTML='Error: '+e);
+    }
+    function proses(){
+        let a = document.getElementById('namaAsli').value;
+        let b = document.getElementById('prompt').value;
+        let c = document.getElementById('mode').value;
+        if(!a) return;
+        p(a,b,c);
+    }
+</script>
+</body>
+</html>
